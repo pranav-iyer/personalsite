@@ -24,6 +24,13 @@
 
   {% block headscripts %}{% endblock headscripts %}
 
+  <link
+    rel="alternate"
+    type="application/rss+xml"
+    title="Pranav's RSS Feed"
+    href="{% url 'blog:rss_feed' %}"
+  >
+
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BXC5SFW85M"></script>
   <script>

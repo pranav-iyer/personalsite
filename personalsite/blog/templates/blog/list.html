@@ -79,6 +79,12 @@
     </div>
     {% include 'right_decor.html' %}
 </div>
+
+<div class="text-center">
+    <a class="btn btn-sm btn-dark" href="{% url 'blog:rss_feed' %}">
+        <use href="{% static 'site_icons.svg' %}#icon-rss-fill"></use>RSS feed
+    </a> 
+</div>
 {% endblock %}
 
 {% block scripts %}

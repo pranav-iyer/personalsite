@@ -1,6 +1,7 @@
 from django.urls import path
 
 from . import views
+from . import feeds
 
 app_name = "blog"
 urlpatterns = [
@@ -12,4 +13,5 @@ urlpatterns = [
     path("post/<int:post_id>/unpublish/", views.unpublish_view, name="unpublish"),
     path("post/<int:post_id>/edit/", views.edit_view, name="edit"),
     path("post/<int:post_id>/add_image/", views.add_image_view, name="add_image"),
+    path("feed/", feeds.BlogPostFeed(), name="rss_feed"),
 ]
