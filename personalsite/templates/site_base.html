@@ -57,7 +57,7 @@
           </span>
         </button>
         <div class="collapse navbar-collapse" id="pranav-iyer-nav">
-          <ul class="navbar-nav">
+          <ul class="navbar-nav align-items-center">
             <li class="nav-item">
               <a class="nav-link py-0 text-dark" href="{% url 'public:about' %}">About</a>
             </li>
@@ -77,8 +77,11 @@
               <a class="nav-link py-0 text-dark" href="{% url 'pixelart:list' %}">PixelArt</a>
             </li>
             {% endif %}
-            <li class="nav-item">
-              <a class="nav-link py-0 text-dark" href="{% url 'public:logout' %}">Logout</a>
+            <li class="nav-item py-1">
+              <form action="{% url 'public:logout' %}" method="post">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-outline-dark" type="submit">Logout</button>
+              </form>
             </li>
             {% else %}
             <li class="nav-item">

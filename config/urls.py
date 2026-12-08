@@ -16,8 +16,15 @@ Including another URLconf
 
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.contrib.sitemaps import views as sitemaps_views
 from django.urls import include, path
 from rest_framework.authtoken import views as authtoken_views
+
+from blog.sitemaps import BlogSitemap
+
+sitemaps = {
+    "blog": BlogSitemap
+}
 
 urlpatterns = [
     path("", include("public.urls")),
@@ -37,5 +44,6 @@ urlpatterns = [
     path("pranav-tracker/", include("pranav_tracker.urls")),
     path("api-token-auth/", authtoken_views.obtain_auth_token),
     path("admin/", admin.site.urls),
+    path("sitemap.xml", sitemaps_views.sitemap, {"sitemaps": sitemaps}, name="sitemap")
 ]
 # ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
