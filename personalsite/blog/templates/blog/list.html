@@ -81,8 +81,11 @@
 </div>
 
 <div class="text-center">
-    <a class="btn btn-sm btn-dark" href="{% url 'blog:rss_feed' %}">
-        <use href="{% static 'site_icons.svg' %}#icon-rss-fill"></use>RSS feed
+    <a class="btn btn-sm btn-outline-dark" href="{% url 'blog:rss_feed' %}">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" class="svg-icon" viewBox="0 0 16 16">
+        <use href="{% static 'site_icons.svg' %}#icon-rss-fill"></use>
+        </svg>
+        rss
     </a> 
 </div>
 {% endblock %}
